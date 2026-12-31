@@ -1,24 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  ~ Copyright (c) 2026 Naveen N. Balasooriya
-  ~
-  ~ This source code is licensed under the MIT License.
-  ~ See the LICENSE file in the project root for full license information.
-  -->
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+         child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>net.naveenb2004</groupId>
+    <groupId>org.cyanworks</groupId>
     <artifactId>socks5</artifactId>
-    <version>1.0-SNAPSHOT</version>
     <packaging>pom</packaging>
+    <version>1.0.0-SNAPSHOT</version>
 
     <name>SOCKS5</name>
-    <description>SOCKS5 Proxy Library for Java Applications</description>
-    <url>https://github.com/NaveenB2004/SOCKS5</url>
+    <description>
+        Simple wrapper for SOCKS5 proxy protocol for both clients and servers.
+    </description>
+    <url>https://github.com/naveenb2004/socks5</url>
     <inceptionYear>2026</inceptionYear>
 
     <licenses>
@@ -31,7 +27,7 @@
 
     <developers>
         <developer>
-            <id>NaveenB2004</id>
+            <id>naveenb2004</id>
             <name>Naveen N. Balasooriya</name>
             <url>https://github.com/naveenb2004</url>
             <email>naveennbalasooriya2004@gmail.com</email>
@@ -39,27 +35,46 @@
         </developer>
     </developers>
 
-    <scm>
-        <connection>scm:git:https://github.com/NaveenB2004/SOCKS5.git</connection>
-        <developerConnection>scm:git:https://github.com/NaveenB2004/SOCKS5.git</developerConnection>
-        <url>https://github.com/NaveenB2004/SOCKS5</url>
+    <scm child.scm.connection.inherit.append.path="false"
+         child.scm.developerConnection.inherit.append.path="false"
+         child.scm.url.inherit.append.path="false">
+        <connection>scm:git:https://github.com/naveenb2004/socks5.git</connection>
+        <developerConnection>scm:git:https://github.com/naveenb2004/socks5.git</developerConnection>
+        <url>https://github.com/naveenb2004/socks5</url>
     </scm>
 
     <issueManagement>
         <system>GitHub Issue Management</system>
-        <url>https://github.com/NaveenB2004/SOCKS5/issues</url>
+        <url>https://github.com/naveenb2004/socks5/issues</url>
     </issueManagement>
 
-    <repositories>
-        <repository>
-            <id>central-portal-snapshots</id>
-            <name>Central Portal Snapshots</name>
-            <url>https://central.sonatype.com/repository/maven-snapshots</url>
-            <snapshots>
-                <enabled>true</enabled>
-            </snapshots>
-        </repository>
-    </repositories>
+    <properties>
+        <maven.compiler.release>25</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- maven-wrapper-plugin arg -->
+        <maven-version>3.10.2</maven-version>
+        <!-- maven-gpg-plugin arg -->
+        <gpg-fingerprint>5BEACB09701C05927EA22BBAF086E7DB234FEDF9</gpg-fingerprint>
+
+        <!-- module versions -->
+        <socks5-base.version>1.0.0-SNAPSHOT</socks5-base.version>
+        <socks5-client.version>1.0.0-SNAPSHOT</socks5-client.version>
+        <socks5-server.version>1.0.0-SNAPSHOT</socks5-server.version>
+
+        <!-- dependency versions -->
+        <slf4j-api.version>2.0.20</slf4j-api.version>
+
+        <!-- plugin versions -->
+        <maven-clean-plugin.version>3.5.0</maven-clean-plugin.version>
+        <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
+        <maven-jar-plugin.version>3.5.1</maven-jar-plugin.version>
+        <maven-install-plugin.version>3.2.0</maven-install-plugin.version>
+        <maven-source-plugin.version>3.4.0</maven-source-plugin.version>
+        <maven-javadoc-plugin.version>3.12.0</maven-javadoc-plugin.version>
+        <maven-gpg-plugin.version>3.2.8</maven-gpg-plugin.version>
+        <central-publishing-maven-plugin.version>0.12.0</central-publishing-maven-plugin.version>
+        <maven-wrapper-plugin.version>3.3.4</maven-wrapper-plugin.version>
+    </properties>
 
     <modules>
         <module>socks5-base</module>
@@ -67,17 +82,11 @@
         <module>socks5-server</module>
     </modules>
 
-    <properties>
-        <maven.compiler.release>25</maven.compiler.release>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <gpg.fingerprint>5BEACB09701C05927EA22BBAF086E7DB234FEDF9</gpg.fingerprint>
-    </properties>
-
     <dependencies>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
-            <version>2.0.17</version>
+            <version>${slf4j-api.version}</version>
         </dependency>
     </dependencies>
 
@@ -86,32 +95,27 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-clean-plugin</artifactId>
-                <version>3.5.0</version>
+                <version>${maven-clean-plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.1</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-resources-plugin</artifactId>
-                <version>3.4.0</version>
+                <version>${maven-compiler-plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
-                <version>3.5.0</version>
+                <version>${maven-jar-plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-install-plugin</artifactId>
-                <version>3.1.4</version>
+                <version>${maven-install-plugin.version}</version>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-source-plugin</artifactId>
-                <version>3.4.0</version>
+                <version>${maven-source-plugin.version}</version>
                 <executions>
                     <execution>
                         <id>attach-sources</id>
@@ -124,7 +128,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-javadoc-plugin</artifactId>
-                <version>3.12.0</version>
+                <version>${maven-javadoc-plugin.version}</version>
                 <executions>
                     <execution>
                         <id>attach-javadocs</id>
@@ -137,7 +141,7 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-gpg-plugin</artifactId>
-                <version>3.2.8</version>
+                <version>${maven-gpg-plugin.version}</version>
                 <executions>
                     <execution>
                         <id>sign-artifacts</id>
@@ -145,7 +149,7 @@
                             <goal>sign</goal>
                         </goals>
                         <configuration>
-                            <keyname>${gpg.fingerprint}</keyname>
+                            <keyname>${gpg-fingerprint}</keyname>
                         </configuration>
                     </execution>
                 </executions>
@@ -153,8 +157,8 @@
             <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.10.0</version>
                 <extensions>true</extensions>
+                <version>${central-publishing-maven-plugin.version}</version>
                 <configuration>
                     <autoPublish>true</autoPublish>
                     <publishingServerId>central</publishingServerId>
@@ -162,5 +166,19 @@
                 </configuration>
             </plugin>
         </plugins>
+
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-wrapper-plugin</artifactId>
+                    <version>${maven-wrapper-plugin.version}</version>
+                    <configuration>
+                        <distributionType>only-script</distributionType>
+                        <mavenVersion>${maven-version}</mavenVersion>
+                    </configuration>
+                </plugin>
+            </plugins>
+        </pluginManagement>
     </build>
 </project>

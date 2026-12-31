@@ -1,31 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  ~ Copyright (c) 2026 Naveen N. Balasooriya
-  ~
-  ~ This source code is licensed under the MIT License.
-  ~ See the LICENSE file in the project root for full license information.
-  -->
-
 <project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>net.naveenb2004</groupId>
+        <groupId>org.cyanworks</groupId>
         <artifactId>socks5</artifactId>
-        <version>1.0-SNAPSHOT</version>
+        <version>1.0.0-SNAPSHOT</version>
     </parent>
 
-    <name>SOCKS5 Server</name>
     <artifactId>socks5-server</artifactId>
     <packaging>jar</packaging>
+    <version>${socks5-server.version}</version>
+
+    <name>SOCKS5 Server</name>
+    <description>
+        SOCKS5 implementation for servers.
+    </description>
 
     <dependencies>
         <dependency>
-            <groupId>net.naveenb2004</groupId>
+            <groupId>org.cyanworks</groupId>
             <artifactId>socks5-base</artifactId>
-            <version>${project.version}</version>
+            <version>${socks5-base.version}</version>
         </dependency>
     </dependencies>
 </project>
